@@ -1,14 +1,16 @@
-
-import streamlit as st, pandas as pd, numpy as np
+import streamlit as st
+import pandas as pd
+import numpy as np
 import plotly.express as px
+from pathlib import Path
 st.set_page_config(page_title="SkyCity Channel Profitability",layout="wide")
 st.title("SkyCity Auckland | Channel-wise Profitability")
 st.caption("Interactive analysis of the supplied restaurant dataset")
-file=st.sidebar.file_uploader("Upload restaurant CSV",type=["csv"])
-if file is None:
-    st.info("Upload SkyCity Auckland Restaurants & Bars.csv to begin.")
+DATA_FILE = Path(__file__).parent / "SkyCity Auckland Restaurants & Bars.csv"
+if not DATA_FILE.exists():
+    st.error("Restaurant dataset not found. Please check the project files.")
     st.stop()
-d=pd.read_csv(file)
+d = pd.read_csv(DATA_FILE)
 channels={"In-Store":("InStoreRevenue","InStoreOrders","InStoreNetProfit"),
 "Uber Eats":("UberEatsRevenue","UberEatsOrders","UberEatsNetProfit"),
 "DoorDash":("DoorDashRevenue","DoorDashOrders","DoorDashNetProfit"),
